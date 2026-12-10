@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16
+    container_name: learnweave-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-learnweave}
+      POSTGRES_USER: ${POSTGRES_USER:-learnweave_dev}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local_only_change_me}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - learnweave_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-learnweave_dev} -d ${POSTGRES_DB:-learnweave}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  learnweave_pgdata:
