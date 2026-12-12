@@ -15,7 +15,7 @@ Copy `.env.example` to `.env`. The example contains local development values onl
 ```bash
 docker compose up -d db
 ```
-
+hello
 ## 3. Start the API
 ```bash
 cd backend
